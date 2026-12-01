@@ -41,7 +41,8 @@ En GitHub abre `config/app-config.js`, pulsa el lápiz (editar) y pega:
 
 ```js
 API_URL: 'https://script.google.com/macros/s/……/exec',
-WHATSAPP_NEGOCIO: '5212281234567'   // tu número con 52 + 10 dígitos (se usa en la página pública)
+WHATSAPP_NEGOCIO: '5212281234567',  // tu número con 52 + 10 dígitos (se usa en la página pública)
+TUTORIAL_URL: 'https://…'           // enlace HTTPS del video tutorial; puede quedar vacío mientras se produce
 ```
 
 Guarda con **Commit changes**. Listo: ya no tienes que volver a conectar nada.
@@ -85,6 +86,7 @@ Las fotos eliminadas por el cliente van a la papelera de Drive (recuperables 30 
 | Textos, diseño o funciones de la página | Archivos de `css/`, `js/` y `components/` en GitHub. |
 | Ejemplos de estilo (sobres, fondos, etc.) | Sustituye las imágenes en `assets/ejemplos/` con el mismo nombre. |
 | Tu clave del panel | `CONFIG_INICIAL.CLAVE_ADMIN` en Apps Script y vuelve a ejecutar `configurar`. |
+| Video de ayuda del cuestionario | `TUTORIAL_URL` en `config/app-config.js`. Acepta enlaces de YouTube, Vimeo, Google Drive o un archivo MP4/WebM. |
 | El código de Apps Script (solo si te envían una versión nueva) | Pega el nuevo `Code.gs` → **Implementar → Administrar implementaciones → lápiz → Versión: Nueva versión → Implementar**. La URL no cambia. |
 
 La forma de pago del paquete Básico y de «Desde cero» está en `condiciones.pago` del catálogo; hoy dice que se acuerda directamente contigo. Si quieres pedir anticipo también ahí, cambia `"anticipoPct": null` por `"anticipoPct": 50`.
@@ -99,7 +101,7 @@ admin.html            Panel de administración
 config/
   app-config.js       URL de Apps Script y WhatsApp del negocio
   catalogo.json       Paquetes, precios, extras, paletas y condiciones
-css/                  Estilos (styles.css, admin.css)
+css/                  Estilos (styles.css, admin.css, mobile-improvements.css)
 js/
   app.js              Configurador del cliente
   admin.js            Panel
@@ -107,6 +109,7 @@ js/
   precios.js          Cálculo de la cotización (también está copiado en Code.gs)
   documento.js        PDF, JPG y compartir por WhatsApp
   util.js             Utilidades e iconos
+  tutorial-help.js    Botón de ayuda y ventana del video tutorial
 components/
   campos.js           Preguntas que aparecen según el paquete
   sobre.js            Ilustración y opciones del sobre
