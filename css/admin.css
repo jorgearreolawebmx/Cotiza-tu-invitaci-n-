@@ -1,0 +1,42 @@
+/* Panel administrativo */
+.admin .contenedor { grid-template-columns: 1fr; max-width: 1100px; padding-bottom: 3rem; }
+.login { max-width: 400px; margin: 10vh auto; background: #fff; border: 1px solid var(--linea); border-radius: 20px; padding: 2rem; text-align: center; box-shadow: var(--sombra); }
+.login img { height: 110px; margin: 0 auto 1rem; }
+.login form { text-align: left; }
+.tabs { display: flex; gap: .4rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.tab { border: 1px solid var(--linea); background: #fff; border-radius: 999px; padding: .5em 1.1em; font-weight: 700; cursor: pointer; min-height: 42px; }
+.tab[aria-selected=true] { background: var(--ciruela); color: #fff; border-color: var(--ciruela); }
+.filtros { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.filtros input { flex: 1 1 220px; }
+.filtros select { flex: 0 1 200px; }
+.clientes { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .8rem; }
+.cli { text-align: left; background: #fff; border: 1px solid var(--linea); border-radius: 16px; padding: 1rem 1.1rem; cursor: pointer; transition: transform .15s, box-shadow .2s; display: flex; flex-direction: column; gap: .3rem; }
+.cli:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+.cli .nom { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--ciruela); line-height: 1.1; }
+.cli .fila { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .82rem; color: var(--gris); }
+.cli .tot { font-weight: 800; color: var(--tinta); }
+.estado-chip { font-size: .72rem; font-weight: 800; padding: .2em .7em; border-radius: 999px; background: var(--arena); color: var(--tinta); white-space: nowrap; }
+.estado-chip[data-e="Nuevo"] { background: #EEF0FB; color: #2D3A8C; }
+.estado-chip[data-e="En configuración"] { background: #FFF1CF; color: #7A5200; }
+.estado-chip[data-e="Cotizado"] { background: var(--rosa-suave); color: var(--ciruela); }
+.estado-chip[data-e="Anticipo recibido"], .estado-chip[data-e="En producción"], .estado-chip[data-e="En revisión"] { background: #E3F2EA; color: #1F5C3E; }
+.estado-chip[data-e="Entregado"] { background: var(--ciruela); color: #fff; }
+.estado-chip[data-e="Cancelado"] { background: #F3E3E3; color: #8A1F1F; }
+.enlace-caja { background: var(--crema); border: 1px dashed #D9B9C8; border-radius: 12px; padding: 1rem; margin-top: 1rem; word-break: break-all; }
+.det-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: flex-start; margin-bottom: 1rem; }
+.det-cab h2 { margin: 0; }
+.det-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.2rem; align-items: start; }
+.kv { display: grid; grid-template-columns: minmax(120px, 38%) 1fr; gap: .35rem .8rem; font-size: .9rem; }
+.kv dt { color: var(--gris); }
+.kv dd { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.swatches { display: flex; flex-wrap: wrap; gap: .6rem; }
+.sw { display: flex; flex-direction: column; align-items: center; font-size: .72rem; gap: .2rem; }
+.sw i { width: 52px; height: 52px; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
+.sw code { font-size: .78rem; }
+.historial { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.historial th, .historial td { text-align: left; padding: .5em .4em; border-bottom: 1px solid var(--linea); }
+.diff { width: 100%; border-collapse: collapse; font-size: .84rem; margin-top: 1rem; table-layout: fixed; }
+.diff th, .diff td { text-align: left; padding: .5em; border-bottom: 1px solid var(--linea); vertical-align: top; word-break: break-word; }
+.diff .antes { background: #FCEFEF; } .diff .despues { background: #EAF5EE; }
+.vacio { text-align: center; padding: 2rem 1rem; color: var(--gris); }
+@media (max-width: 560px) { .kv { grid-template-columns: 1fr; } .kv dt { font-weight: 700; color: var(--tinta); margin-top: .4rem; } }

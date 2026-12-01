@@ -1,0 +1,83 @@
+{
+  "_nota": "Edita precios, paquetes y condiciones aquí. Después de subir el cambio a GitHub, la página y Apps Script usan los nuevos valores (Apps Script los relee cada 10 minutos).",
+  "negocio": {
+    "nombre": "Invita Xalapa",
+    "responsable": "Jorge Isaac Arreola Garrido",
+    "whatsapp": "",
+    "ciudad": "Xalapa, Veracruz"
+  },
+  "moneda": "MXN",
+  "eventos": ["Boda", "XV años", "Bautizo", "Primera comunión", "Cumpleaños", "Baby shower", "Graduación", "Aniversario", "Otro"],
+  "elementos": [
+    { "id": "diseno", "nombre": "Diseño y estructura", "corto": "Diseño", "icono": "layout", "precio": 150, "obligatorio": true, "descripcion": "Diseño único de tu invitación digital, hecho a tu gusto." },
+    { "id": "portada", "nombre": "Fotografía o imagen de portada", "corto": "Portada", "icono": "photo", "precio": 50, "descripcion": "La imagen principal que verán tus invitados al abrir." },
+    { "id": "nombre", "nombre": "Nombre y título del evento", "corto": "Nombre y título", "icono": "signature", "precio": 50, "descripcion": "Nombre de la persona o pareja y el título del evento." },
+    { "id": "fecha", "nombre": "Fecha, lugar y dirección", "corto": "Fecha y lugar", "icono": "calendar", "precio": 50, "descripcion": "Día, hora, lugar y dirección del evento.", "ejemplos": ["revelar-fecha", "revelar-fecha-2"] },
+    { "id": "rsvp", "nombre": "Confirmación por WhatsApp", "corto": "Confirmación", "icono": "whatsapp", "precio": 100, "descripcion": "Botón para que tus invitados confirmen por WhatsApp.", "ejemplos": ["botones-confirmar", "confirmaciones", "rsvp-plantillas"] },
+    { "id": "sobre", "nombre": "Introducción animada con sobre", "corto": "Sobre animado", "icono": "mail", "precio": 150, "descripcion": "Tus invitados abren un sobre antes de ver la invitación.", "ejemplos": ["sobres-estilos", "sobres-bodas"] },
+    { "id": "musica", "nombre": "Música de fondo", "corto": "Música", "icono": "music", "precio": 50, "descripcion": "La canción que acompaña tu invitación.", "ejemplos": ["iconos-musica-dorados", "iconos-musica"] },
+    { "id": "cuenta", "nombre": "Cuenta regresiva", "corto": "Cuenta regresiva", "icono": "hourglass", "precio": 50, "descripcion": "Días, horas y minutos que faltan para tu evento.", "ejemplos": ["cuenta-regresiva"] },
+    { "id": "maps", "nombre": "Ubicación con Google Maps", "corto": "Google Maps", "icono": "pin", "precio": 50, "descripcion": "Botón que abre la ruta al lugar del evento.", "ejemplos": ["iconos-ubicacion"] },
+    { "id": "galeria", "nombre": "Galería de hasta 10 fotografías", "corto": "Galería", "icono": "gallery", "precio": 100, "descripcion": "Una galería con tus fotos favoritas." },
+    { "id": "video", "nombre": "Video integrado", "corto": "Video", "icono": "video", "precio": 150, "descripcion": "Un video dentro de tu invitación." },
+    { "id": "regalos", "nombre": "Mesa de regalos", "corto": "Mesa de regalos", "icono": "gift", "precio": 50, "descripcion": "Enlaces a tus mesas de regalos o lluvia de sobres." },
+    { "id": "panel", "nombre": "Panel de gestión de invitados y confirmaciones", "corto": "Panel de invitados", "icono": "users", "precio": 150, "descripcion": "Un panel para ver quién confirmó su asistencia." },
+    { "id": "animaciones", "nombre": "Animaciones e interacciones especiales", "corto": "Animaciones", "icono": "sparkles", "precio": 50, "descripcion": "Efectos de aparición, transiciones y movimientos personalizados.", "ejemplos": ["fondos-animados", "fondos-animados-bodas"] }
+  ],
+  "paquetes": [
+    { "id": "basico", "nombre": "Básico", "lema": "Lo esencial, con un diseño cuidado.", "precio": 400,
+      "incluye": ["diseno", "portada", "nombre", "fecha", "rsvp"] },
+    { "id": "intermedio", "nombre": "Intermedio", "lema": "Una experiencia completa para tus invitados.", "precio": 800,
+      "incluye": ["diseno", "portada", "nombre", "fecha", "rsvp", "sobre", "musica", "cuenta", "maps", "galeria"] },
+    { "id": "pro", "nombre": "Pro", "lema": "Todo para organizar y sorprender.", "precio": 1200,
+      "incluye": ["diseno", "portada", "nombre", "fecha", "rsvp", "sobre", "musica", "cuenta", "maps", "galeria", "video", "regalos", "panel", "animaciones"] },
+    { "id": "cero", "nombre": "Desde cero", "lema": "Tú eliges cada elemento.", "precio": null,
+      "incluye": ["diseno"] }
+  ],
+  "extras": [
+    { "id": "galeria-infinita", "nombre": "Galería fotográfica infinita", "precio": 300, "descripcion": "Galería para mostrar una cantidad amplia de fotografías del evento." },
+    { "id": "galeria-efectos", "nombre": "Galería personalizada con efectos", "precio": 300, "descripcion": "Galería con presentación visual personalizada y efectos especiales." },
+    { "id": "pases", "nombre": "Generador de pases personalizados", "precio": 300, "descripcion": "Pases individuales, familiares o generales, con enlaces personalizados y cantidad de asistentes autorizados." },
+    { "id": "conteo", "nombre": "Sistema general de confirmación y conteo de invitados", "precio": 300, "descripcion": "Registro de confirmaciones y consulta de cuántas personas asistirán. Independiente del generador de pases." },
+    { "id": "mesas", "nombre": "Asignación de mesas", "precio": 300, "descripcion": "Sistema para organizar invitados y asignarlos a mesas." },
+    { "id": "qr", "nombre": "Validación de acceso mediante códigos QR", "precio": 300, "descripcion": "Sistema para validar los pases de los invitados mediante códigos QR." },
+    { "id": "anim-basicas", "nombre": "Animaciones básicas", "precio": 150, "grupo": "animacion", "descripcion": "Apariciones sencillas, desvanecimientos, movimientos simples, efectos al pasar el dedo y transiciones." },
+    { "id": "anim-complejas", "nombre": "Animaciones complejas", "precio": 300, "grupo": "animacion", "descripcion": "Secuencias de animación, parallax, elementos flotantes, pétalos o partículas y efectos al desplazarse." },
+    { "id": "anim-pro", "nombre": "Animaciones Pro", "precio": 500, "grupo": "animacion", "descripcion": "Secuencias interactivas personalizadas, apertura y cierre animados, múltiples capas y navegación animada." }
+  ],
+  "condiciones": {
+    "vigenciaDias": 15,
+    "diasHabilesEntrega": 2,
+    "entrega": "La invitación estará lista en un plazo estimado de 2 días hábiles a partir de la recepción del anticipo, la firma del contrato y la recepción de toda la información y materiales necesarios.",
+    "pago": {
+      "basico": { "anticipoPct": null, "texto": "La forma y el momento del pago se acuerdan directamente con Invita Xalapa." },
+      "intermedio": { "anticipoPct": 50, "texto": "Para comenzar se requiere un anticipo del 50%. El 50% restante se liquida al entregar la invitación." },
+      "pro": { "anticipoPct": 50, "texto": "Para comenzar se requiere un anticipo del 50%. El 50% restante se liquida al entregar la invitación." },
+      "cero": { "anticipoPct": null, "texto": "La forma y el momento del pago se acuerdan directamente con Invita Xalapa." }
+    },
+    "metodosPago": "Transferencia o depósito bancario. Los datos se comparten por WhatsApp. No se realizan cobros automáticos.",
+    "revisiones": [
+      "Se incluye una revisión general de la invitación, con hasta 3 ajustes importantes.",
+      "Se incluye una oportunidad de rediseño dentro del alcance contratado.",
+      "Cada rediseño adicional (a partir del segundo) tiene un costo de $50 MXN.",
+      "Las correcciones básicas de detalles y estilos están incluidas.",
+      "Los cambios de fecha y de ubicación del evento no tienen costo y no cuentan como rediseño.",
+      "Las funciones nuevas o fuera del paquete se cotizan aparte antes de realizarse."
+    ],
+    "noIncluido": [
+      "Funciones o elementos que no aparecen en esta cotización.",
+      "Fotografía profesional, edición avanzada de fotos o producción de video.",
+      "Impresión física de la invitación."
+    ]
+  },
+  "paletas": [
+    { "id": "rosa-empolvado", "nombre": "Rosa empolvado", "principal": "#B5576F", "secundario": "#E8B4BC", "fondo": "#FBF3EE", "acento": "#C9A46A", "texto": "#5B3A42" },
+    { "id": "terracota", "nombre": "Terracota", "principal": "#A4492F", "secundario": "#E3B48F", "fondo": "#F7ECE1", "acento": "#6E7A4A", "texto": "#4A2C22" },
+    { "id": "marino-oro", "nombre": "Marino y oro", "principal": "#1C2B4A", "secundario": "#D9CBB0", "fondo": "#FBF8F2", "acento": "#B8924A", "texto": "#1C2B4A" },
+    { "id": "azul-acuarela", "nombre": "Azul acuarela", "principal": "#3E6590", "secundario": "#BFD3E6", "fondo": "#F5F8FB", "acento": "#9BB4CC", "texto": "#25405E" },
+    { "id": "salvia", "nombre": "Salvia", "principal": "#6F7F5E", "secundario": "#D3D8C2", "fondo": "#F8F6EF", "acento": "#B89B6A", "texto": "#3F4636" },
+    { "id": "champagne", "nombre": "Champagne", "principal": "#8C6D46", "secundario": "#EADBC4", "fondo": "#FCF8F1", "acento": "#C8A76B", "texto": "#4D3B27" },
+    { "id": "lavanda", "nombre": "Lavanda", "principal": "#7A5C9E", "secundario": "#D9CCE8", "fondo": "#F9F6FC", "acento": "#C3A6D8", "texto": "#40305A" },
+    { "id": "invita", "nombre": "Invita Xalapa", "principal": "#5E1A4E", "secundario": "#F2C6D6", "fondo": "#FAF6F2", "acento": "#DD4A7E", "texto": "#3B1031" }
+  ]
+}
