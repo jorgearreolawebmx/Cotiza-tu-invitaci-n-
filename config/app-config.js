@@ -1,10 +1,5 @@
-// CONFIGURACIÓN DE CONEXIÓN — se edita una sola vez.
-// Pega aquí la URL de tu aplicación web de Apps Script (termina en /exec).
-// Si la dejas vacía, la página funciona en "modo demostración": todo se guarda solo en el navegador.
+// CONFIGURACION DE CONEXION â€” generada por el instalador Invita Xalapa.
 window.IX_CONFIG = {
-  API_URL: '',
-
-  // Número de WhatsApp de Invita Xalapa con lada de país, sin espacios (ej. 5212281234567).
-  // Se usa en la página pública para que los visitantes pidan su enlace personal.
+  API_URL: 'https://script.google.com/macros/s/AKfycbx693UI7XOz8fVjGNSDWEmSl5OyftvF07jk-556o2Sx-H8W8Yskr7HDBgLC0i4vvU5gdA/exec',
   WHATSAPP_NEGOCIO: ''
 };
