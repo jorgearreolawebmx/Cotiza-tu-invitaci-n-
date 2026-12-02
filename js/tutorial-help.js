@@ -16,7 +16,7 @@
     var url;
     try { url = new URL(rawUrl, window.location.href); } catch (e) { return '<p class="msg-error">El enlace del tutorial no es válido.</p>'; }
     if (url.protocol !== 'https:') return '<p class="msg-error">El tutorial debe utilizar un enlace seguro HTTPS.</p>';
-    var host = url.hostname.replace(/^www\./, ''), embed = '';
+    var host = url.hostname.replace(/^www\./, ''), embed = '', driveFallback = '';
     if (host === 'youtu.be') {
       var yshort = url.pathname.split('/').filter(Boolean)[0];
       if (yshort) embed = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yshort);
@@ -28,9 +28,12 @@
       if (vid && /^\d+$/.test(vid)) embed = 'https://player.vimeo.com/video/' + vid;
     } else if (host === 'drive.google.com') {
       var did = (url.pathname.match(/\/file\/d\/([^/]+)/) || [])[1];
-      if (did) embed = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/preview';
+      if (did) {\n        embed = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/preview';\n        driveFallback = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/view';\n      }
     }
-    if (embed) return '<div class="tutorial-video"><iframe src="' + esc(embed) + '" title="Video tutorial de Invita Xalapa" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';
+    if (embed) {\n      var player = '<div class="tutorial-video"><iframe src="' + esc(embed) + '" title="Video tutorial de Invita Xalapa" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+      if (driveFallback) player += '<p class="tutorial-video-fallback">¿No se reproduce aquí? <a href="' + esc(driveFallback) + '" target="_blank" rel="noopener noreferrer">Abrir el video directamente en Google Drive</a></p>';
+      return player;
+    }
     if (/\.(mp4|webm|ogg)(?:$|\?)/i.test(url.pathname + url.search)) return '<div class="tutorial-video"><video controls playsinline preload="metadata"><source src="' + esc(url.href) + '">Tu navegador no puede reproducir este video.</video></div>';
     return '<div class="tutorial-pendiente"><p>El video está publicado en un enlace externo.</p><a class="btn btn-primario" href="' + esc(url.href) + '" target="_blank" rel="noopener noreferrer">Abrir video</a></div>';
   }
