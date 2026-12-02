@@ -1,5 +1,6 @@
 // Centro de ayuda del cuestionario: botón «Ver video tutorial» y reproductor HTML5 vertical con capítulos.
-// - El MP4 se sirve desde un almacenamiento externo (Cloudflare R2): config/app-config.js → TUTORIAL_VIDEO_URL.
+// - El MP4 vive en el propio repositorio (assets/videos/tutorial-invita-xalapa.mp4) y lo sirve GitHub Pages.
+//   Sin iframes ni servicios externos: <video controls playsinline preload="metadata"> con ruta relativa.
 // - Los capítulos están en config/tutorial-capitulos.js (window.IX_TUTORIAL).
 // - El paso actual se lee de la barra de progreso que ya pinta js/app.js (#progreso [aria-current="step"]).
 (function () {
@@ -14,11 +15,7 @@
     play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
     pausa: '<rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>',
     atras: '<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/><text x="12" y="15.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">10</text>',
-    adelante: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><text x="12" y="15.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">10</text>',
-    vol: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/>',
-    mudo: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
-    pantalla: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
-    salir: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'
+    adelante: '<path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><text x="12" y="15.3" text-anchor="middle" font-size="7.5" font-weight="800" fill="currentColor" stroke="none" font-family="system-ui,sans-serif">10</text>'
   };
   var svg = function (n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICO[n] + '</svg>'; };
 
@@ -40,18 +37,9 @@
     return { duracion: Number(t.duracion) || 0, capitulos: caps };
   }
 
-  // Solo se acepta un archivo de video directo (MP4/WebM) por HTTPS o del mismo sitio. Nada de Drive ni iframes.
-  function urlVideo() {
-    var c = window.IX_CONFIG || {};
-    var raw = String(c.TUTORIAL_VIDEO_URL || '').trim();
-    if (!raw && /\.(mp4|webm)(?:$|[?#])/i.test(String(c.TUTORIAL_URL || ''))) raw = String(c.TUTORIAL_URL).trim();
-    if (!raw) return { estado: 'pendiente' };
-    var url;
-    try { url = new URL(raw, window.location.href); } catch (e) { return { estado: 'invalida' }; }
-    if (url.protocol !== 'https:' && url.origin !== window.location.origin) return { estado: 'invalida' };
-    if (/(^|\.)google\.com$/i.test(url.hostname) || /(^|\.)googleusercontent\.com$/i.test(url.hostname)) return { estado: 'invalida' };
-    return { estado: 'ok', url: url.href };
-  }
+  // Video del tutorial: archivo estático del mismo sitio (ruta relativa al proyecto).
+  var VIDEO_TUTORIAL = 'assets/videos/tutorial-invita-xalapa.mp4';
+  function urlVideo() { return { estado: 'ok', url: VIDEO_TUTORIAL }; }
 
   // Paso del cuestionario en el que está el cliente (lo pinta js/app.js en la barra de progreso).
   function pasoActual() {
@@ -98,29 +86,20 @@
       '<h2 id="ixTituloTutorial">Centro de ayuda de Invita Xalapa</h2>' +
       '<p class="ixh-intro">Encuentra la explicación del paso en el que tienes dudas.</p></div>' +
       '<button type="button" class="ixh-cerrar" data-cerrar-tutorial aria-label="Cerrar centro de ayuda">×</button></header>';
-    if (fuente.estado !== 'ok') {
-      var msg = fuente.estado === 'pendiente'
-        ? 'El video tutorial estará disponible aquí en cuanto publiquemos la guía. Mientras tanto, puedes continuar con el cuestionario y guardar tu avance.'
-        : 'El enlace del video tutorial no es válido. Avísanos por WhatsApp y lo corregimos.';
-      return '<section class="ixh-modal ixh-modal-sola" role="dialog" aria-modal="true" aria-labelledby="ixTituloTutorial">' + cab +
-        '<div class="tutorial-pendiente"><span class="tutorial-pendiente-ico">▶</span><h3>Tu guía paso a paso</h3><p>' + msg + '</p></div></section>';
-    }
     var marcas = datos.duracion ? datos.capitulos.map(function (c, i) {
       if (c.inicio <= 0) return '';
       return '<button type="button" tabindex="-1" class="ixh-marca ' + (c.nivel === 'paso' ? 'ixh-marca-paso' : 'ixh-marca-tema') +
         (capSug && c === capSug ? ' es-sugerida' : '') + '" data-marca="' + i + '" style="left:' + (c.inicio / datos.duracion * 100).toFixed(3) + '%"' +
         ' aria-label="Ir a ' + esc(c.titulo) + ' (' + reloj(c.inicio) + ')"></button>';
     }).join('') : '';
-    var tactil = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     return '<section class="ixh-modal" role="dialog" aria-modal="true" aria-labelledby="ixTituloTutorial">' + cab +
       '<div class="ixh-cuerpo">' +
         '<div class="ixh-col-video">' +
           '<div class="ixh-reproductor" data-estado="pausa">' +
             '<div class="ixh-pantalla">' +
-              '<video class="ixh-video" playsinline webkit-playsinline preload="metadata" poster="assets/tutorial/poster-tutorial.jpg" aria-label="Video tutorial de Invita Xalapa">' +
+              '<video class="ixh-video" controls playsinline webkit-playsinline preload="metadata" poster="assets/tutorial/poster-tutorial.jpg" aria-label="Video tutorial de Invita Xalapa">' +
                 '<track kind="chapters" srclang="es" label="Capítulos" src="assets/tutorial/capitulos.vtt">' +
                 'Tu navegador no puede reproducir este video.</video>' +
-              '<button type="button" class="ixh-gran-play" data-accion="play" aria-label="Reproducir">' + svg('play') + '</button>' +
               '<div class="ixh-carga" aria-hidden="true"><span></span></div>' +
               '<div class="ixh-error" role="alert" hidden><p><strong>No pudimos reproducir el video.</strong><br>Revisa tu conexión a internet e inténtalo de nuevo.</p>' +
                 '<button type="button" class="btn btn-sec" data-accion="reintentar">Reintentar</button></div>' +
@@ -135,9 +114,7 @@
                 '<button type="button" class="ixh-btn" data-accion="adelante" aria-label="Adelantar 10 segundos">' + svg('adelante') + '</button>' +
                 '<span class="ixh-tiempo"><span data-t-actual>0:00</span> / <span data-t-total>' + reloj(datos.duracion) + '</span></span>' +
                 '<span class="ixh-espacio"></span>' +
-                '<button type="button" class="ixh-btn" data-accion="mudo" aria-label="Silenciar">' + svg('vol') + '</button>' +
-                (tactil ? '' : '<input class="ixh-volumen" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen">') +
-                '<button type="button" class="ixh-btn" data-accion="pantalla" aria-label="Pantalla completa">' + svg('pantalla') + '</button>' +
+                '<span class="ixh-ayuda-barra">Toca un marcador para ir a un capítulo</span>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -159,7 +136,7 @@
     var video = $('.ixh-video'), cont = $('.ixh-reproductor'), barra = $('.ixh-barra');
     var avance = $('.ixh-avance'), cargado = $('.ixh-cargado'), perilla = $('.ixh-perilla'), globo = $('.ixh-globo');
     var tActual = $('[data-t-actual]'), tTotal = $('[data-t-total]'), capActual = $('[data-cap-actual]');
-    var errorBox = $('.ixh-error'), vol = $('.ixh-volumen');
+    var errorBox = $('.ixh-error');
     var caps = datos.capitulos;
     var st = { video: video, pendiente: null, arrastrando: false, capIdx: -1 };
     var dur = function () { return isFinite(video.duration) && video.duration > 0 ? video.duration : datos.duracion; };
@@ -209,13 +186,7 @@
       });
       estado(pausado ? 'pausa' : 'reproduciendo');
     }
-    function pintarVolumen() {
-      var mudo = video.muted || video.volume === 0;
-      var b = $('[data-accion="mudo"]');
-      b.innerHTML = svg(mudo ? 'mudo' : 'vol'); b.setAttribute('aria-label', mudo ? 'Activar sonido' : 'Silenciar');
-      if (vol) vol.value = video.muted ? 0 : video.volume;
-      memoria.volumen = video.volume; memoria.mudo = video.muted;
-    }
+    function pintarVolumen() { memoria.volumen = video.volume; memoria.mudo = video.muted; }
     function reproducir() {
       errorBox.hidden = true;
       var p = video.play();
@@ -259,7 +230,6 @@
       if (!video.getAttribute('src')) return;   // se vació al cerrar
       cargando(false); errorBox.hidden = false; estado('error');
     });
-    video.addEventListener('click', function () { video.paused ? reproducir() : video.pause(); });
 
     // Barra de progreso: clic, arrastre (ratón y dedo) y teclado.
     function tiempoDesde(ev) {
@@ -309,40 +279,18 @@
       m.addEventListener('pointerenter', function () { mostrarGlobo(c.inicio, m.offsetLeft); });
     });
 
-    if (vol) vol.addEventListener('input', function () { video.volume = Number(vol.value); video.muted = video.volume === 0; });
-
-    // Pantalla completa del contenedor (conserva capítulos y controles). En iPhone se usa la del sistema.
-    function enPantalla() { return document.fullscreenElement || document.webkitFullscreenElement; }
-    function alternarPantalla() {
-      if (enPantalla()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
-      if (cont.requestFullscreen) cont.requestFullscreen().catch(function () {});
-      else if (cont.webkitRequestFullscreen) cont.webkitRequestFullscreen();
-      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
-    }
-    function pintarPantalla() {
-      var on = enPantalla() === cont, b = $('[data-accion="pantalla"]');
-      if (!b) return;
-      b.innerHTML = svg(on ? 'salir' : 'pantalla'); b.setAttribute('aria-label', on ? 'Salir de pantalla completa' : 'Pantalla completa');
-    }
-    st.pintarPantalla = pintarPantalla;
-    document.addEventListener('fullscreenchange', pintarPantalla);
-    document.addEventListener('webkitfullscreenchange', pintarPantalla);
-
     st.accion = function (a) {
       if (a === 'play') video.paused ? reproducir() : video.pause();
       else if (a === 'atras') irA(video.currentTime - 10);
       else if (a === 'adelante') irA(video.currentTime + 10);
-      else if (a === 'mudo') { video.muted = !video.muted; if (!video.muted && video.volume === 0) video.volume = 0.8; }
-      else if (a === 'pantalla') alternarPantalla();
       else if (a === 'reintentar') {
         errorBox.hidden = true; cargando(true); var t = memoria.tiempo;
         video.src = fuente.url; video.load(); if (t > 1) st.pendiente = t;
       }
     };
     st.liberar = function () {
-      document.removeEventListener('fullscreenchange', pintarPantalla);
-      document.removeEventListener('webkitfullscreenchange', pintarPantalla);
-      if (enPantalla()) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* nada */ } }
+      var fs = document.fullscreenElement || document.webkitFullscreenElement;
+      if (fs) { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) { /* nada */ } }
       if (video.readyState >= 1) memoria.tiempo = video.currentTime;
       st.cerrado = true;
       video.pause();
@@ -374,7 +322,7 @@
     modal.innerHTML = htmlModal(fuente, datos, paso, capSug);
     document.body.appendChild(modal);
     document.documentElement.classList.add('ixh-bloqueo');
-    actual = fuente.estado === 'ok' ? iniciarReproductor(modal, fuente, datos) : {};
+    actual = iniciarReproductor(modal, fuente, datos);
     actual.volverA = origen || null;
     actual.capSug = capSug;
     ajustarLista();

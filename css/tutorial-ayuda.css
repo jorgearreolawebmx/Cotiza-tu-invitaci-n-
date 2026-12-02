@@ -20,20 +20,14 @@ html.ixh-bloqueo, html.ixh-bloqueo body { overflow:hidden; }
 
 .ixh-cuerpo { display:grid; grid-template-columns:auto minmax(280px,1fr); gap:clamp(1rem,2.2vw,1.6rem); align-items:start; }
 
-/* Reproductor: tarjeta oscura con el video 9:16 y los controles DEBAJO, para no tapar los subtítulos del video. */
+/* Reproductor: tarjeta oscura con el video 9:16 (controles nativos) y debajo la barra de capítulos con marcadores. */
 .ixh-col-video { min-width:0; }
 .ixh-reproductor { width:max(calc(var(--ixh-alto) * 9 / 16), 384px); max-width:100%; margin:0 auto; border-radius:18px; overflow:hidden; background:#1E1420;
   box-shadow:0 14px 40px rgba(46,26,40,.22); }
 .ixh-pantalla { position:relative; height:var(--ixh-alto); min-height:380px; display:flex; justify-content:center; background:#1E1420; }
-.ixh-video { display:block; height:100%; aspect-ratio:9 / 16; max-width:100%; object-fit:contain; background:#000; cursor:pointer; }
-.ixh-gran-play { position:absolute; left:50%; top:50%; width:74px; height:74px; transform:translate(-50%,-50%); display:grid; place-items:center;
+.ixh-video { display:block; height:100%; aspect-ratio:9 / 16; max-width:100%; object-fit:contain; background:#000; }
   border:0; border-radius:50%; color:#fff; cursor:pointer; background:linear-gradient(135deg,var(--ciruela),#A4336F); box-shadow:0 10px 30px rgba(0,0,0,.35);
   transition:opacity .2s, transform .2s; }
-.ixh-gran-play svg { width:34px; height:34px; margin-left:4px; }
-.ixh-gran-play:hover { transform:translate(-50%,-50%) scale(1.06); }
-.ixh-reproductor[data-estado="reproduciendo"] .ixh-gran-play,
-.ixh-reproductor[data-estado="error"] .ixh-gran-play,
-.ixh-reproductor.esta-cargando .ixh-gran-play { opacity:0; pointer-events:none; }
 .ixh-carga { position:absolute; inset:0; display:none; place-items:center; pointer-events:none; }
 .ixh-reproductor.esta-cargando .ixh-carga { display:grid; }
 .ixh-carga span { width:46px; height:46px; border-radius:50%; border:4px solid rgba(255,255,255,.25); border-top-color:#F3B6CB; animation:ixh-giro .8s linear infinite; }
@@ -66,17 +60,11 @@ html.ixh-bloqueo, html.ixh-bloqueo body { overflow:hidden; }
 .ixh-btn { flex:none; width:38px; height:38px; display:grid; place-items:center; border:0; border-radius:50%; background:none; color:#fff; cursor:pointer; }
 .ixh-btn svg { width:22px; height:22px; }
 .ixh-btn:hover { background:rgba(255,255,255,.12); }
-.ixh-btn:focus-visible, .ixh-gran-play:focus-visible, .ixh-marca:focus-visible { outline:2px solid #F3B6CB; outline-offset:2px; }
+.ixh-btn:focus-visible, .ixh-marca:focus-visible { outline:2px solid #F3B6CB; outline-offset:2px; }
 .ixh-tiempo { margin-left:.3rem; font-size:.8rem; font-variant-numeric:tabular-nums; white-space:nowrap; color:rgba(255,255,255,.85); }
 .ixh-espacio { flex:1; }
-.ixh-volumen { width:68px; accent-color:var(--rosa); cursor:pointer; }
+.ixh-ayuda-barra { font-size:.72rem; color:rgba(255,255,255,.6); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
 
-/* Pantalla completa: el contenedor ocupa la pantalla y el video se centra. */
-.ixh-reproductor:fullscreen { width:100%; max-width:none; border-radius:0; display:flex; flex-direction:column; }
-.ixh-reproductor:fullscreen .ixh-pantalla { flex:1; height:auto; min-height:0; }
-.ixh-reproductor:fullscreen .ixh-controles { width:min(720px,100%); margin:0 auto; }
-.ixh-reproductor:-webkit-full-screen { width:100%; max-width:none; border-radius:0; display:flex; flex-direction:column; }
-.ixh-reproductor:-webkit-full-screen .ixh-pantalla { flex:1; height:auto; min-height:0; }
 
 /* Panel lateral: capítulo actual, sugerencia y capítulos. */
 .ixh-lateral { min-width:0; display:flex; flex-direction:column; gap:.8rem; }
@@ -143,7 +131,6 @@ html.ixh-bloqueo, html.ixh-bloqueo body { overflow:hidden; }
   .ixh-cerrar { width:40px; height:40px; }
   .ixh-reproductor { width:100%; border-radius:14px; }
   .ixh-pantalla { min-height:300px; }
-  .ixh-gran-play { width:64px; height:64px; }
   .ixh-btn { width:36px; height:36px; }
   .ixh-cap-desc { display:none; }
   .ixh-temas { padding-left:1.6rem; }

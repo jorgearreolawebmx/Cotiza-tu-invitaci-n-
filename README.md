@@ -41,8 +41,7 @@ En GitHub abre `config/app-config.js`, pulsa el lápiz (editar) y pega:
 
 ```js
 API_URL: 'https://script.google.com/macros/s/……/exec',
-WHATSAPP_NEGOCIO: '5212281234567',  // tu número con 52 + 10 dígitos (se usa en la página pública)
-TUTORIAL_VIDEO_URL: 'https://…/tutorial-invita-xalapa-v3.mp4'  // MP4 del tutorial en Cloudflare R2; puede quedar vacío
+WHATSAPP_NEGOCIO: '5212281234567'   // tu número con 52 + 10 dígitos (se usa en la página pública)
 ```
 
 Guarda con **Commit changes**. Listo: ya no tienes que volver a conectar nada.
@@ -86,7 +85,7 @@ Las fotos eliminadas por el cliente van a la papelera de Drive (recuperables 30 
 | Textos, diseño o funciones de la página | Archivos de `css/`, `js/` y `components/` en GitHub. |
 | Ejemplos de estilo (sobres, fondos, etc.) | Sustituye las imágenes en `assets/ejemplos/` con el mismo nombre. |
 | Tu clave del panel | `CONFIG_INICIAL.CLAVE_ADMIN` en Apps Script y vuelve a ejecutar `configurar`. |
-| Video de ayuda del cuestionario | `TUTORIAL_VIDEO_URL` en `config/app-config.js`: enlace HTTPS directo al MP4 en Cloudflare R2. Ya no se usan Google Drive, YouTube ni iframes. Guía completa: [`docs/TUTORIAL-CLOUDFLARE-R2.md`](docs/TUTORIAL-CLOUDFLARE-R2.md). |
+| Video de ayuda del cuestionario | Sustituye `assets/videos/tutorial-invita-xalapa.mp4` (mismo nombre, H.264 + AAC con `faststart`, menos de 50 MB) y súbelo con Git. GitHub Pages lo sirve como un archivo más; no se usan Google Drive, YouTube, Vimeo ni iframes. Detalles: [`docs/TUTORIAL-VIDEO.md`](docs/TUTORIAL-VIDEO.md). |
 | Capítulos del video tutorial | `config/tutorial-capitulos.js` (y su copia de referencia `assets/tutorial/capitulos.vtt`). |
 | El código de Apps Script (solo si te envían una versión nueva) | Pega el nuevo `Code.gs` → **Implementar → Administrar implementaciones → lápiz → Versión: Nueva versión → Implementar**. La URL no cambia. |
 
@@ -100,7 +99,7 @@ La forma de pago del paquete Básico y de «Desde cero» está en `condiciones.p
 index.html            Página del cliente (configurador y página pública)
 admin.html            Panel de administración
 config/
-  app-config.js       URL de Apps Script, WhatsApp del negocio y URL del video tutorial
+  app-config.js       URL de Apps Script y WhatsApp del negocio
   tutorial-capitulos.js  Capítulos del video tutorial (tiempos y paso del cuestionario)
   catalogo.json       Paquetes, precios, extras, paletas y condiciones
 css/                  Estilos (styles.css, admin.css, mobile-improvements.css, tutorial-ayuda.css)
@@ -118,8 +117,9 @@ components/
   vista-previa.js     Teléfono de vista previa (infograma)
 assets/               Logotipo, trabajos y ejemplos de estilo
   tutorial/           Portada (poster) y capítulos WebVTT del video tutorial
+  videos/             Video tutorial (tutorial-invita-xalapa.mp4)
 docs/
-  TUTORIAL-CLOUDFLARE-R2.md  Cómo publicar el video tutorial en Cloudflare R2
+  TUTORIAL-VIDEO.md   Video tutorial: archivo, capítulos y cómo reemplazarlo
 apps-script/
   Code.gs             Servidor (se pega en Apps Script)
   appsscript.json     Manifiesto opcional
