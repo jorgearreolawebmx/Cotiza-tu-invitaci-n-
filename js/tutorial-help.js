@@ -28,9 +28,13 @@
       if (vid && /^\d+$/.test(vid)) embed = 'https://player.vimeo.com/video/' + vid;
     } else if (host === 'drive.google.com') {
       var did = (url.pathname.match(/\/file\/d\/([^/]+)/) || [])[1];
-      if (did) {\n        embed = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/preview';\n        driveFallback = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/view';\n      }
+      if (did) {
+        embed = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/preview';
+        driveFallback = 'https://drive.google.com/file/d/' + encodeURIComponent(did) + '/view';
+      }
     }
-    if (embed) {\n      var player = '<div class="tutorial-video"><iframe src="' + esc(embed) + '" title="Video tutorial de Invita Xalapa" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+    if (embed) {
+      var player = '<div class="tutorial-video"><iframe src="' + esc(embed) + '" title="Video tutorial de Invita Xalapa" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
       if (driveFallback) player += '<p class="tutorial-video-fallback">¿No se reproduce aquí? <a href="' + esc(driveFallback) + '" target="_blank" rel="noopener noreferrer">Abrir el video directamente en Google Drive</a></p>';
       return player;
     }
