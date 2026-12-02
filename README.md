@@ -41,8 +41,7 @@ En GitHub abre `config/app-config.js`, pulsa el lápiz (editar) y pega:
 
 ```js
 API_URL: 'https://script.google.com/macros/s/……/exec',
-WHATSAPP_NEGOCIO: '5212281234567',  // tu número con 52 + 10 dígitos (se usa en la página pública)
-TUTORIAL_URL: 'https://…'           // enlace HTTPS del video tutorial; puede quedar vacío mientras se produce
+WHATSAPP_NEGOCIO: '5212281234567'   // tu número con 52 + 10 dígitos (se usa en la página pública)
 ```
 
 Guarda con **Commit changes**. Listo: ya no tienes que volver a conectar nada.
@@ -86,7 +85,8 @@ Las fotos eliminadas por el cliente van a la papelera de Drive (recuperables 30 
 | Textos, diseño o funciones de la página | Archivos de `css/`, `js/` y `components/` en GitHub. |
 | Ejemplos de estilo (sobres, fondos, etc.) | Sustituye las imágenes en `assets/ejemplos/` con el mismo nombre. |
 | Tu clave del panel | `CONFIG_INICIAL.CLAVE_ADMIN` en Apps Script y vuelve a ejecutar `configurar`. |
-| Video de ayuda del cuestionario | `TUTORIAL_URL` en `config/app-config.js`. Acepta enlaces de YouTube, Vimeo, Google Drive o un archivo MP4/WebM. |
+| Video de ayuda del cuestionario | Sustituye `assets/videos/tutorial-invita-xalapa.mp4` (mismo nombre, H.264 + AAC con `faststart`, menos de 50 MB) y súbelo con Git. GitHub Pages lo sirve como un archivo más; no se usan Google Drive, YouTube, Vimeo ni iframes. Detalles: [`docs/TUTORIAL-VIDEO.md`](docs/TUTORIAL-VIDEO.md). |
+| Capítulos del video tutorial | `config/tutorial-capitulos.js` (y su copia de referencia `assets/tutorial/capitulos.vtt`). |
 | El código de Apps Script (solo si te envían una versión nueva) | Pega el nuevo `Code.gs` → **Implementar → Administrar implementaciones → lápiz → Versión: Nueva versión → Implementar**. La URL no cambia. |
 
 La forma de pago del paquete Básico y de «Desde cero» está en `condiciones.pago` del catálogo; hoy dice que se acuerda directamente contigo. Si quieres pedir anticipo también ahí, cambia `"anticipoPct": null` por `"anticipoPct": 50`.
@@ -100,8 +100,9 @@ index.html            Página del cliente (configurador y página pública)
 admin.html            Panel de administración
 config/
   app-config.js       URL de Apps Script y WhatsApp del negocio
+  tutorial-capitulos.js  Capítulos del video tutorial (tiempos y paso del cuestionario)
   catalogo.json       Paquetes, precios, extras, paletas y condiciones
-css/                  Estilos (styles.css, admin.css, mobile-improvements.css)
+css/                  Estilos (styles.css, admin.css, mobile-improvements.css, tutorial-ayuda.css)
 js/
   app.js              Configurador del cliente
   admin.js            Panel
@@ -109,12 +110,16 @@ js/
   precios.js          Cálculo de la cotización (también está copiado en Code.gs)
   documento.js        PDF, JPG y compartir por WhatsApp
   util.js             Utilidades e iconos
-  tutorial-help.js    Botón de ayuda y ventana del video tutorial
+  tutorial-help.js    Botón de ayuda y centro de ayuda (reproductor HTML5 con capítulos)
 components/
   campos.js           Preguntas que aparecen según el paquete
   sobre.js            Ilustración y opciones del sobre
   vista-previa.js     Teléfono de vista previa (infograma)
 assets/               Logotipo, trabajos y ejemplos de estilo
+  tutorial/           Portada (poster) y capítulos WebVTT del video tutorial
+  videos/             Video tutorial (tutorial-invita-xalapa.mp4)
+docs/
+  TUTORIAL-VIDEO.md   Video tutorial: archivo, capítulos y cómo reemplazarlo
 apps-script/
   Code.gs             Servidor (se pega en Apps Script)
   appsscript.json     Manifiesto opcional
