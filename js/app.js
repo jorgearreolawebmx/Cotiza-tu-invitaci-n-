@@ -557,8 +557,8 @@
         const texto = `Hola, te comparto mi cotización de Invita Xalapa: ${cot.paquete.id === 'cero' ? 'invitación desde cero' : 'paquete ' + cot.paquete.nombre} por ${IX.dinero(cot.total)} MXN.`;
         const r = await IX.compartirWhatsApp(b, IX.nombreArchivo(exp, 'pdf'), texto);
         const nota = IX.$('#notaDoc');
-        if (nota) nota.textContent = r === 'menu' ? 'Se abrió el menú para compartir de tu teléfono. Elige WhatsApp y el contacto para enviarla.'
-          : r === 'whatsapp' ? 'Abrimos WhatsApp con un mensaje listo y descargamos tu PDF: adjúntalo en la conversación antes de enviar.'
+        if (nota) nota.textContent = r === 'menu' ? 'Se abrió el menú para compartir de tu teléfono. Elige WhatsApp y envíala a Invita Xalapa (961 380 5924).'
+          : r === 'whatsapp' ? 'Abrimos WhatsApp con Invita Xalapa y descargamos tu PDF: adjúntalo en la conversación antes de enviar.'
             : 'Compartir cancelado.';
       }
     } catch (e) { IX.toast('No se pudo generar el documento. ' + e.message, 'error'); }

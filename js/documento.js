@@ -274,7 +274,8 @@ window.IX = window.IX || {};
       }
     }
     if (blob) IX.descargarBlob(blob, nombre);
-    window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    const wa = ((window.IX_CONFIG && window.IX_CONFIG.WHATSAPP_NEGOCIO) || '').replace(/\D/g, '');
+    window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
     return 'whatsapp';
   };
 })(window.IX);
